@@ -4,11 +4,16 @@ const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
 const pool = require('./config/db');
+const auctionRoutes = require('./routes/auctions');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors({ origin: true, credentials: true }));
+if (!process.env.SESSION_SECRET) {
+  throw new Error('SESSION_SECRET is missing from environment variables.');
+}
+
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -20,22 +25,28 @@ app.use(
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      maxAge: 1000 * 60 * 60 * 2, // 2 heures
+      maxAge: 1000 * 60 * 60 * 2,
     },
   })
 );
 
-// Fichiers du frontend
+app.use('/api/auctions', auctionRoutes);
+
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
-// Test serveur + base de données
 app.get('/api/health', async (req, res) => {
   try {
     const [rows] = await pool.query('SELECT 1 AS ok');
-    res.json({ status: 'ok', database: rows[0].ok === 1 ? 'connected' : 'error' });
+    res.json({
+      status: 'ok',
+      database: rows[0].ok === 1 ? 'connected' : 'error',
+    });
   } catch (err) {
     console.error('DB error:', err.message);
-    res.status(500).json({ status: 'error', message: 'Database connection failed' });
+    res.status(500).json({
+      status: 'error',
+      message: 'Database connection failed',
+    });
   }
 });
 

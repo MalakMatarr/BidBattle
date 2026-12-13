@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction Details | BidBattle</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auction-details.css">
+    <script src="js/auction-details.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo">Bid<span>Battle</span></a>
+
+            <nav class="nav-links">
+                <a href="/">Discover</a>
+                <a href="create-auction.html">Sell an Item</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-link">Log In</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container details-section">
+        <a href="/" class="back-link">← Back to auctions</a>
+
+        <div id="details-message" class="message" role="status">
+            Loading auction details...
+        </div>
+
+        <section id="auction-details" class="details-layout" hidden>
+            <div class="details-main">
+                <div class="details-image">
+                    <span>No product image available</span>
+                </div>
+
+                <div class="details-description">
+                    <span id="auction-category" class="auction-category"></span>
+                    <h1 id="auction-title"></h1>
+                    <p id="auction-description"></p>
+                </div>
+            </div>
+
+            <aside class="details-sidebar">
+                <div class="details-price-card">
+                    <span class="auction-status" id="auction-status"></span>
+
+                    <p class="details-label">Current highest bid</p>
+                    <h2 id="current-price"></h2>
+
+                    <div class="details-divider"></div>
+
+                    <div class="details-info-row">
+                        <span>Starting price</span>
+                        <strong id="starting-price"></strong>
+                    </div>
+
+                    <div class="details-info-row">
+                        <span>Total bids</span>
+                        <strong id="bid-count"></strong>
+                    </div>
+
+                    <div class="details-divider"></div>
+
+                    <div class="details-info-row">
+                        <span>Seller</span>
+                        <strong id="seller-name"></strong>
+                    </div>
+
+                    <div class="details-info-row">
+                        <span>Starts</span>
+                        <strong id="start-time"></strong>
+                    </div>
+
+                    <div class="details-info-row">
+                        <span>Ends</span>
+                        <strong id="end-time"></strong>
+                    </div>
+
+                    <a href="login.html" class="btn btn-primary details-login-btn">
+                        Log in to participate
+                    </a>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 BidBattle. Every bid counts.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover products and place your bids on BidBattle.">
+    <title>BidBattle | Discover Auctions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auctions.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo">Bid<span>Battle</span></a>
+
+            <nav class="nav-links">
+                <a href="/" class="active">Discover</a>
+                <a href="create-auction.html">Sell an Item</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-link">Log In</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <p class="eyebrow">THE NEXT BID IS YOURS</p>
+                <h1>Find it. Bid on it. <span>Win it.</span></h1>
+                <p class="hero-description">
+                    Discover unique products and compete for the best deals.
+                </p>
+            </div>
+        </section>
+
+        <section class="auction-section container">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE THE MARKETPLACE</p>
+                    <h2>Discover Auctions</h2>
+                    <p class="section-description">
+                        Find something you love and make your move.
+                    </p>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-wrapper">
+                    <label for="search-input">Search auctions</label>
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search products..."
+                    >
+                </div>
+
+                <div class="filter-wrapper">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="">All categories</option>
+                    </select>
+                </div>
+
+                <div class="filter-wrapper">
+                    <label for="price-filter">Maximum price (RM)</label>
+                    <input
+                        type="number"
+                        id="price-filter"
+                        min="0"
+                        step="0.01"
+                        placeholder="Any price"
+                    >
+                </div>
+            </div>
+
+            <div class="results-header">
+                <h3>Available Auctions</h3>
+                <p id="results-count">Loading auctions...</p>
+            </div>
+
+            <div id="auction-message" class="message" role="status">
+                Loading auctions...
+            </div>
+
+            <div id="auction-list" class="auction-grid"></div>
+
+            <div id="pagination" class="pagination"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 BidBattle. Every bid counts.</p>
+        </div>
+    </footer>
+</body>
+</html>
