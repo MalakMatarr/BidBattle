@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create an Auction | BidBattle</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth-nav.css">
+    <script src="js/auth-nav.js" defer></script>
+    <link rel="stylesheet" href="css/create-auction.css">
+    <script src="js/create-auction.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo">Bid<span>Battle</span></a>
+
+            <nav class="nav-links">
+                <a href="/">Discover</a>
+                <a href="create-auction.html" class="active">Sell an Item</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-link">Log In</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container create-section">
+        <div class="create-heading">
+            <p class="eyebrow">SELL ON BIDBATTLE</p>
+            <h1>Create Your Auction</h1>
+            <p>Give your item a listing and let the bidding begin.</p>
+        </div>
+
+        <form id="create-auction-form" class="create-form" novalidate>
+            <div class="form-section">
+                <h2>Item Information</h2>
+                <p>Tell buyers what you're putting up for auction.</p>
+
+                <div class="form-group">
+                    <label for="title">Product title *</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        minlength="3"
+                        maxlength="150"
+                        placeholder="e.g. MacBook Air M2"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        maxlength="2000"
+                        rows="5"
+                        placeholder="Describe the condition, features and details of your item..."
+                    ></textarea>
+                    <span class="field-hint">Maximum 2,000 characters.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="">Select a category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Home & Living">Home & Living</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Collectibles">Collectibles</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <div class="form-section">
+                <h2>Pricing</h2>
+                <p>Set the minimum price at which bidding starts.</p>
+
+                <div class="form-group">
+                    <label for="starting-price">Starting price (RM) *</label>
+                    <div class="price-input">
+                        <span>RM</span>
+                        <input
+                            type="number"
+                            id="starting-price"
+                            name="starting_price"
+                            min="0.01"
+                            max="99999999.99"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <div class="form-section">
+                <h2>Auction Schedule</h2>
+                <p>Choose when your auction starts and ends.</p>
+
+                <div class="schedule-grid">
+                    <div class="form-group">
+                        <label for="start-time">Start date and time *</label>
+                        <input
+                            type="datetime-local"
+                            id="start-time"
+                            name="start_time"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end-time">End date and time *</label>
+                        <input
+                            type="datetime-local"
+                            id="end-time"
+                            name="end_time"
+                            required
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div id="form-message" class="form-message" role="status"></div>
+
+            <div class="form-actions">
+                <a href="/" class="cancel-link">Cancel</a>
+                <button type="submit" class="btn btn-primary" id="submit-button">
+                    Create Auction
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 BidBattle. Every bid counts.</p>
+        </div>
+    </footer>
+</body>
+</html>

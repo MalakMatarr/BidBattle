@@ -1,0 +1,131 @@
+
+.details-section {
+    padding-top: 35px;
+    padding-bottom: 80px;
+    min-height: 75vh;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.details-layout[hidden] {
+    display: none;
+}
+
+.details-main,
+.details-price-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.details-image {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #202534;
+    color: var(--text-secondary);
+}
+
+.details-description {
+    padding: 28px;
+}
+
+.details-description h1 {
+    font-size: 30px;
+    margin: 10px 0;
+    letter-spacing: -0.7px;
+}
+
+.details-description p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.details-price-card {
+    padding: 25px;
+}
+
+.details-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.details-price-card h2 {
+    font-size: 32px;
+    margin-top: 5px;
+    color: var(--text-primary);
+}
+
+.details-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 22px 0;
+}
+
+.details-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.details-info-row span {
+    color: var(--text-secondary);
+}
+
+.details-info-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.details-login-btn {
+    display: flex;
+    width: 100%;
+    margin-top: 25px;
+}
+
+@media (max-width: 800px) {
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .details-image {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 500px) {
+    .details-description {
+        padding: 20px;
+    }
+
+    .details-description h1 {
+        font-size: 24px;
+    }
+
+    .details-price-card h2 {
+        font-size: 27px;
+    }
+}
