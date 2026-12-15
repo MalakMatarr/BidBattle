@@ -80,9 +80,7 @@ router.post('/', requireAuth, async (req, res) => {
     const auction = auctions[0];
     const state = getAuctionState(auction, nowInAppTz());
 
-    if (auction.seller_id === bidderId) {
-      throw new BidRejected(403, 'You cannot bid on your own auction.');
-    }
+    // Seeded defect BUG-02: the auction seller is not blocked from bidding.
 
     if (state === 'upcoming') {
       throw new BidRejected(409, 'Bidding has not started for this auction yet.');

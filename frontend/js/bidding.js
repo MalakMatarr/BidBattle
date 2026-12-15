@@ -92,10 +92,7 @@
             bidLogin.hidden = false;
             return;
         }
-        if (viewer.is_seller) {
-            setState('This is your auction, so you cannot bid on it.');
-            return;
-        }
+
         if (viewer.is_highest_bidder) {
             setState('You are the highest bidder.', true);
             return;
