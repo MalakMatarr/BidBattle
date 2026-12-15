@@ -1,8 +1,35 @@
 const express = require('express');
 const pool = require('../config/db');
+const multer = require('multer');
+const path = require('path');
+const crypto = require('crypto');
 
 const router = express.Router();
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, path.join(__dirname, '../uploads'));
+  },
+  filename: (req, file, cb) => {
+    const extension = path.extname(file.originalname).toLowerCase();
+    cb(null, `${crypto.randomUUID()}${extension}`);
+  },
+});
 
+const upload = multer({
+  storage,
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+  },
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+    if (!allowedTypes.includes(file.mimetype)) {
+      return cb(new Error('Only JPEG, PNG and WebP images are allowed.'));
+    }
+
+    cb(null, true);
+  },
+});
 
 router.get('/', async (req, res) => {
   try {
@@ -219,7 +246,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-router.post('/', async (req, res) => {
+router.post('/', upload.single('image'), async (req, res) => {
   try {
     const {
       title,
@@ -354,8 +381,8 @@ router.post('/', async (req, res) => {
 
     const [result] = await pool.execute(
       `INSERT INTO auctions
-       (seller_id, title, description, category, starting_price, start_time, end_time)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      (seller_id, title, description, category, starting_price, start_time, end_time, image_path)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         sellerId,
         cleanTitle,
@@ -364,6 +391,7 @@ router.post('/', async (req, res) => {
         priceText,
         startDate,
         endDate,
+        req.file ? `/uploads/${req.file.filename}` : null,
       ]
     );
 

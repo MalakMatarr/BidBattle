@@ -3,6 +3,30 @@ const form = document.getElementById('create-auction-form');
 const formMessage = document.getElementById('form-message');
 const submitButton = document.getElementById('submit-button');
 
+const imageInput = document.getElementById('product-image');
+const imagePreview = document.getElementById('image-preview');
+
+let previewUrl = null;
+
+imageInput.addEventListener('change', () => {
+    const file = imageInput.files[0];
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+    }
+
+    if (!file) {
+        imagePreview.src = '';
+        imagePreview.hidden = true;
+        return;
+    }
+
+    previewUrl = URL.createObjectURL(file);
+    imagePreview.src = previewUrl;
+    imagePreview.hidden = false;
+});
+
 function showMessage(message, type) {
     formMessage.textContent = message;
     formMessage.className = `form-message ${type}`;
@@ -97,13 +121,12 @@ form.addEventListener('submit', async (event) => {
     submitButton.textContent = 'Creating...';
 
     try {
+        const uploadData = new FormData(form);
+
         const response = await fetch('/api/auctions', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
             credentials: 'same-origin',
-            body: JSON.stringify(auction)
+            body: uploadData
         });
 
         const data = await response.json();

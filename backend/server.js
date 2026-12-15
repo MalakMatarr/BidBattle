@@ -30,6 +30,8 @@ app.use(
   })
 );
 
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
 app.use('/api/auctions', auctionRoutes);
 
 app.use(express.static(path.join(__dirname, '..', 'frontend')));

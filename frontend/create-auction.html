@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,26 +39,16 @@
 
                 <div class="form-group">
                     <label for="title">Product title *</label>
-                    <input
-                        type="text"
-                        id="title"
-                        name="title"
-                        minlength="3"
-                        maxlength="150"
-                        placeholder="e.g. MacBook Air M2"
-                        required
-                    >
+                    <input type="text" id="title" name="title"
+                        minlength="3" maxlength="150"
+                        placeholder="e.g. MacBook Air M2" required>
                 </div>
 
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <textarea
-                        id="description"
-                        name="description"
-                        maxlength="2000"
-                        rows="5"
-                        placeholder="Describe the condition, features and details of your item..."
-                    ></textarea>
+                    <textarea id="description" name="description"
+                        maxlength="2000" rows="5"
+                        placeholder="Describe the condition, features and details of your item..."></textarea>
                     <span class="field-hint">Maximum 2,000 characters.</span>
                 </div>
 
@@ -75,6 +64,15 @@
                         <option value="Other">Other</option>
                     </select>
                 </div>
+
+                <div class="form-group">
+                    <label for="product-image">Product image</label>
+                    <input type="file" id="product-image" name="image"
+                        accept="image/jpeg,image/png,image/webp">
+                    <span class="field-hint">Optional. JPEG, PNG or WebP.</span>
+                    <img id="image-preview" alt="Product image preview"
+                        hidden style="max-width: 200px; margin-top: 10px;">
+                </div>
             </div>
 
             <div class="form-divider"></div>
@@ -87,16 +85,10 @@
                     <label for="starting-price">Starting price (RM) *</label>
                     <div class="price-input">
                         <span>RM</span>
-                        <input
-                            type="number"
-                            id="starting-price"
-                            name="starting_price"
-                            min="0.01"
-                            max="99999999.99"
-                            step="0.01"
-                            placeholder="0.00"
-                            required
-                        >
+                        <input type="number" id="starting-price"
+                            name="starting_price" min="0.01"
+                            max="99999999.99" step="0.01"
+                            placeholder="0.00" required>
                     </div>
                 </div>
             </div>
@@ -110,22 +102,14 @@
                 <div class="schedule-grid">
                     <div class="form-group">
                         <label for="start-time">Start date and time *</label>
-                        <input
-                            type="datetime-local"
-                            id="start-time"
-                            name="start_time"
-                            required
-                        >
+                        <input type="datetime-local" id="start-time"
+                            name="start_time" required>
                     </div>
 
                     <div class="form-group">
                         <label for="end-time">End date and time *</label>
-                        <input
-                            type="datetime-local"
-                            id="end-time"
-                            name="end_time"
-                            required
-                        >
+                        <input type="datetime-local" id="end-time"
+                            name="end_time" required>
                     </div>
                 </div>
             </div>
