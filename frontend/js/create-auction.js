@@ -45,11 +45,6 @@ function validateSchedule(startTime, endTime) {
     ) {
         return 'Please provide valid start and end dates.';
     }
-
-    if (endDate <= startDate) {
-        return 'The end date must be later than the start date.';
-    }
-
     return null;
 }
 

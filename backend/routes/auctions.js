@@ -126,9 +126,7 @@ router.get('/', async (req, res) => {
             WHEN a.status <> 'active' THEN a.status
             WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.start_time
                 THEN 'upcoming'
-            WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.end_time
-                THEN 'active'
-            ELSE 'ended'
+            ELSE 'active'
         END AS effective_status,
         a.created_at,
         u.username AS seller,
@@ -206,12 +204,10 @@ router.get('/:id', async (req, res) => {
         a.image_path,
         a.status,
         CASE
-          WHEN a.status <> 'active' THEN a.status
-          WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.start_time
-            THEN 'upcoming'
-          WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.end_time
-            THEN 'active'
-          ELSE 'ended'
+            WHEN a.status <> 'active' THEN a.status
+            WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.start_time
+                THEN 'upcoming'
+            ELSE 'active'
         END AS effective_status,
         a.created_at,
         u.username AS seller,
@@ -361,13 +357,6 @@ router.post('/', upload.single('image'), async (req, res) => {
     if (!isValidDate(start_time) || !isValidDate(end_time)) {
       return res.status(400).json({
         error: 'Please provide valid start and end dates.',
-      });
-    }
-
-    // Compare normalized datetime-local values without depending on server timezone.
-    if (end_time <= start_time) {
-      return res.status(400).json({
-        error: 'End time must be later than start time.',
       });
     }
 
