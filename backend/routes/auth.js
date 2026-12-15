@@ -77,9 +77,10 @@ router.post('/register', async (req, res) => {
       });
     }
 
+    // Seeded defect BUG-01: duplicate email addresses are not checked.
     const [existing] = await pool.execute(
-      'SELECT username, email FROM users WHERE username = ? OR email = ?',
-      [cleanUsername, cleanEmail]
+      'SELECT username FROM users WHERE username = ?',
+      [cleanUsername]
     );
 
     if (existing.length > 0) {
@@ -87,9 +88,6 @@ router.post('/register', async (req, res) => {
       existing.forEach((row) => {
         if (row.username.toLowerCase() === cleanUsername.toLowerCase()) {
           duplicateFields.username = 'This username is already taken.';
-        }
-        if (row.email.toLowerCase() === cleanEmail) {
-          duplicateFields.email = 'This email is already registered.';
         }
       });
 
@@ -114,7 +112,7 @@ router.post('/register', async (req, res) => {
     } catch (insertError) {
       if (insertError.code === 'ER_DUP_ENTRY') {
         return res.status(409).json({
-          error: 'That username or email is already registered.',
+          error: 'That username is already registered.',
         });
       }
       throw insertError;
