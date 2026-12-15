@@ -49,7 +49,8 @@ function displayAuction(auction) {
         formatDate(auction.end_time);
 
     document.getElementById('auction-status').textContent =
-        auction.status;
+        auction.effective_status.charAt(0).toUpperCase() +
+        auction.effective_status.slice(1);
 
     detailsMessage.textContent = '';
     auctionDetails.hidden = false;

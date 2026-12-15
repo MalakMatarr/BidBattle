@@ -115,6 +115,12 @@ function displayAuctions(total) {
                 <span class="auction-category">
                     ${escapeHTML(auction.category || 'Uncategorized')}
                 </span>
+                <span class="auction-status">
+                    ${escapeHTML(
+                        auction.effective_status.charAt(0).toUpperCase() +
+                        auction.effective_status.slice(1)
+                    )}
+                </span>
 
                 <h3>${escapeHTML(auction.title)}</h3>
 

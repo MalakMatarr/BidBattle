@@ -94,6 +94,14 @@ router.get('/', async (req, res) => {
         a.start_time,
         a.end_time,
         a.status,
+        CASE
+            WHEN a.status <> 'active' THEN a.status
+            WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.start_time
+                THEN 'upcoming'
+            WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.end_time
+                THEN 'active'
+            ELSE 'ended'
+        END AS effective_status,
         a.created_at,
         u.username AS seller,
         COALESCE(
@@ -168,6 +176,14 @@ router.get('/:id', async (req, res) => {
         a.start_time,
         a.end_time,
         a.status,
+        CASE
+          WHEN a.status <> 'active' THEN a.status
+          WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.start_time
+            THEN 'upcoming'
+          WHEN DATE_ADD(UTC_TIMESTAMP(), INTERVAL 8 HOUR) < a.end_time
+            THEN 'active'
+          ELSE 'ended'
+        END AS effective_status,
         a.created_at,
         u.username AS seller,
         COALESCE(
