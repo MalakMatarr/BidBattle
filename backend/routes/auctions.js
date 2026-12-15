@@ -120,6 +120,7 @@ router.get('/', async (req, res) => {
         a.starting_price,
         a.start_time,
         a.end_time,
+        a.image_path,
         a.status,
         CASE
             WHEN a.status <> 'active' THEN a.status
@@ -202,6 +203,7 @@ router.get('/:id', async (req, res) => {
         a.starting_price,
         a.start_time,
         a.end_time,
+        a.image_path,
         a.status,
         CASE
           WHEN a.status <> 'active' THEN a.status
