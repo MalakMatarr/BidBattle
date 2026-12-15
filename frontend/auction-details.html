@@ -7,7 +7,11 @@
     <title>Auction Details | BidBattle</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/auction-details.css">
+    <link rel="stylesheet" href="css/auth-nav.css">
+    <link rel="stylesheet" href="css/bidding.css">
     <script src="js/auction-details.js" defer></script>
+    <script src="js/auth-nav.js" defer></script>
+    <script src="js/bidding.js" defer></script>
 </head>
 <body>
     <header class="navbar">
@@ -82,9 +86,33 @@
                         <strong id="end-time"></strong>
                     </div>
 
-                    <a href="login.html" class="btn btn-primary details-login-btn">
-                        Log in to participate
-                    </a>
+                    <div id="bid-panel" class="bid-panel" aria-live="polite">
+                        <p id="bid-state" class="bid-state"></p>
+
+                        <form id="bid-form" class="bid-form" novalidate hidden>
+                            <label for="bid-amount">Your bid</label>
+                            <div class="bid-input-row">
+                                <span class="bid-prefix">RM</span>
+                                <input type="number" id="bid-amount" inputmode="decimal"
+                                       step="0.01" min="0.01" placeholder="0.00" required>
+                            </div>
+                            <p id="bid-hint" class="bid-hint"></p>
+                            <button type="submit" id="bid-submit" class="btn btn-primary bid-submit">
+                                Place Bid
+                            </button>
+                        </form>
+
+                        <a id="bid-login" href="login.html" class="btn btn-primary details-login-btn" hidden>
+                            Log in to place a bid
+                        </a>
+
+                        <p id="bid-feedback" class="bid-feedback" role="status"></p>
+                    </div>
+                </div>
+
+                <div class="details-price-card bid-history-card">
+                    <h3>Top bids</h3>
+                    <ol id="bid-history" class="bid-history"></ol>
                 </div>
             </aside>
         </section>

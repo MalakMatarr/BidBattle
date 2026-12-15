@@ -107,9 +107,13 @@ function displayAuctions(total) {
         });
 
         card.innerHTML = `
-            <div class="auction-image">
-                No product image
-            </div>
+        <div class="auction-image">
+            ${
+                auction.image_path
+                    ? `<img src="${escapeHTML(auction.image_path)}" alt="${escapeHTML(auction.title)}">`
+                    : 'No product image'
+            }
+        </div>
 
             <div class="auction-content">
                 <span class="auction-category">

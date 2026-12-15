@@ -362,7 +362,8 @@ router.post('/', upload.single('image'), async (req, res) => {
       });
     }
 
-    if (new Date(end_time) <= new Date(start_time)) {
+    // Compare normalized datetime-local values without depending on server timezone.
+    if (end_time <= start_time) {
       return res.status(400).json({
         error: 'End time must be later than start time.',
       });
@@ -381,8 +382,8 @@ router.post('/', upload.single('image'), async (req, res) => {
 
     const [result] = await pool.execute(
       `INSERT INTO auctions
-      (seller_id, title, description, category, starting_price, start_time, end_time, image_path)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+       (seller_id, title, description, category, starting_price, start_time, end_time, image_path)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         sellerId,
         cleanTitle,

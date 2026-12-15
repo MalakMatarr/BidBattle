@@ -21,6 +21,19 @@ function formatDate(dateValue) {
 }
 
 function displayAuction(auction) {
+    const imageContainer = document.querySelector('.details-image');
+
+    if (auction.image_path) {
+        const image = document.createElement('img');
+        image.src = auction.image_path;
+        image.alt = auction.title;
+        imageContainer.replaceChildren(image);
+    } else {
+        const placeholder = document.createElement('span');
+        placeholder.textContent = 'No product image available';
+        imageContainer.replaceChildren(placeholder);
+    }
+
     document.getElementById('auction-title').textContent =
         auction.title;
 

@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS auctions (
   starting_price DECIMAL(10,2) NOT NULL,
   start_time DATETIME NOT NULL,
   end_time DATETIME NOT NULL,
+  image_path VARCHAR(255) NULL,
   status VARCHAR(20) NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_auctions_seller
@@ -36,11 +37,3 @@ CREATE TABLE IF NOT EXISTS bids (
     FOREIGN KEY (bidder_id) REFERENCES users(user_id),
   INDEX idx_bids_auction_amount (auction_id, bid_amount)
 ) ENGINE=InnoDB;
-#Deux points à confirmer avec Yasmine avant de figer le schéma :
-# les valeurs possibles de status (j'ai mis 'active' par défaut,
-# sans inventer d'autres valeurs), et le type DECIMAL(10,2) pour les prix.
-Show tables;
-describe auctions;
-describe bids;
-SELECT USER() AS login_user, @@port AS port, @@hostname AS host;
-SHOW DATABASES;

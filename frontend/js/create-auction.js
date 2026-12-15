@@ -26,7 +26,6 @@ imageInput.addEventListener('change', () => {
     imagePreview.src = previewUrl;
     imagePreview.hidden = false;
 });
-
 function showMessage(message, type) {
     formMessage.textContent = message;
     formMessage.className = `form-message ${type}`;
