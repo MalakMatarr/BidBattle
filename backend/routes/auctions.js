@@ -38,8 +38,8 @@ router.get('/', async (req, res) => {
     const { search, category, maxPrice } = req.query;
 
     if (
-      !Number.isInteger(page) ||
-      !Number.isInteger(limit) ||
+      !Number.isSafeInteger(page) ||
+      !Number.isSafeInteger(limit) || 
       page < 1 ||
       limit < 1 ||
       limit > 50
@@ -109,7 +109,13 @@ router.get('/', async (req, res) => {
       ? `WHERE ${conditions.join(' AND ')}`
       : '';
 
-    const offset = (page - 1) * limit;
+      const offset = (page - 1) * limit;
+
+      if (!Number.isSafeInteger(offset)) {
+        return res.status(400).json({
+          error: 'Invalid pagination parameters.',
+        });
+      }
 
     const [auctions] = await pool.execute(
       `SELECT
@@ -143,8 +149,8 @@ router.get('/', async (req, res) => {
        JOIN users u ON a.seller_id = u.user_id
        ${whereClause}
        ORDER BY a.created_at DESC
-       LIMIT ? OFFSET ?`,
-      [...filterParams, limit, offset]
+      LIMIT ${limit} OFFSET ${offset}`,
+      filterParams
     );
 
     const [[{ total }]] = await pool.execute(
